@@ -69,6 +69,11 @@ install_base_dependencies() {
 
     apt-get update -qq
 
+    # Add git-core PPA for latest stable git
+    DEBIAN_FRONTEND=noninteractive apt-get install -y -qq software-properties-common
+    add-apt-repository -y ppa:git-core/ppa
+    apt-get update -qq
+
     DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
         curl wget git ca-certificates gnupg jq unzip sudo \
         tmux \
